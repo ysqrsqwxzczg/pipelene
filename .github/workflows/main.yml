@@ -1,0 +1,20 @@
+name: Ayakashi API Runner
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make installer executable
+        run: chmod +x install.sh
+
+      - name: Run Installer & Start API
+        run: bash install.sh
